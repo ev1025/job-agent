@@ -48,6 +48,9 @@ RAG 시스템을 통해 검색된 채용 공고 문서들을 바탕으로 아래
 - **[회사명]:** [추천 이유 설명]
 """
 
+def vertex_init(PROJECT_ID=PROJECT_ID, LOCATION=LOCATION):
+    vertexai.init(project=PROJECT_ID, location=LOCATION)
+
 def query_rebuilder(question: str, MODEL_ID=MODEL_ID):
     parsing_prompt = f"""
     당신은 채용 공고 검색 시스템의 쿼리 분석 전문가입니다.
@@ -94,9 +97,7 @@ def query_rebuilder(question: str, MODEL_ID=MODEL_ID):
         system_instruction=parsing_prompt
     )
     
-    response = client.generate_content(
-        contents=question
-    )
+    response = client.generate_content(contents=question)
 
     structured_query_str = response.text.strip().replace("```json", "").replace("```", "")
     structured_query = json.loads(structured_query_str)
@@ -106,8 +107,6 @@ def query_rebuilder(question: str, MODEL_ID=MODEL_ID):
     
     return search_keywords + final_filter_string
 
-def vertex_init(PROJECT_ID=PROJECT_ID, LOCATION=LOCATION):
-    vertexai.init(project=PROJECT_ID, location=LOCATION)
 
 def rerank_model(question: str, CORPUS_NAME=CORPUS_NAME, MODEL_ID=MODEL_ID,
                  similarity_top_k=similarity_top_k, system_prompt=system_prompt):
@@ -141,9 +140,7 @@ def rerank_model(question: str, CORPUS_NAME=CORPUS_NAME, MODEL_ID=MODEL_ID,
     )
     
     chat = rag_model.start_chat()
-    
     pre_question = query_rebuilder(question)
-    
     response = chat.send_message(pre_question)
     
     return response
