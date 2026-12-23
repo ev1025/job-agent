@@ -19,6 +19,7 @@
 공고를 모아 색인하는 **수집 쪽**과, 질문에 답하는 **응답 쪽**이 따로 돈다.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     A["Cloud Scheduler<br/>매일 오전 7시 실행"]
     B["크롤러 (Cloud Run Job)<br/>사람인 목록 · 상세 수집"]
