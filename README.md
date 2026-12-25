@@ -1,7 +1,7 @@
 # AI 채용 공고 추천 챗봇 (Job Agent)
 
 사람인 채용 공고를 모아 두고, "다음 주에 마감되는 RAG 신입 공고 찾아줘"처럼 말로 물으면 **관련 공고를 찾아 표와 추천 이유로 답하는 RAG(Retrieval-Augmented Generation) 챗봇**이다.
-수집부터 화면까지 Google Cloud 위에 올렸고, 작업 기간은 2025-09-03 ~ 2025-09-17이다 (커밋 기준).
+수집부터 화면까지 Google Cloud 위에 올렸고, 작업 기간은 2025-09-03 ~ 2025-09-17이다.
 
 ## 1. 프로젝트 개요
 
@@ -187,7 +187,7 @@ RAG Engine에 들어간 실제 공고 1건의 모양이다 (2025-09-15 실험 �
 
 **준비**
 - Python 3.10, `gcloud` CLI, Google Cloud 프로젝트 (Vertex AI · Vision · Cloud Storage API 사용 설정)
-- API 서버의 서비스 계정에는 검색 엔진 관리자 권한이 필요하다 (`rag/rag_service/rag.py` 주석)
+- API 서버의 서비스 계정에는 검색 엔진 관리자 권한이 필요하다
 - 프로젝트 ID, 지역, 버킷 이름, 말뭉치(corpus) 번호는 코드 위쪽에 직접 적혀 있으므로 본인 값으로 고친다
 
 ```bash
